@@ -5,6 +5,10 @@ on:
   push:
     branches: [main]
 
+defaults:
+  run:
+    working-directory: default
+
 jobs:
   build-android64:
     runs-on: ubuntu-latest
@@ -16,7 +20,6 @@ jobs:
         id: build
         uses: geode-sdk/build-geode-mod@main
         with:
-          path: default
           target: Android64
 
       - name: Upload .geode artifact
